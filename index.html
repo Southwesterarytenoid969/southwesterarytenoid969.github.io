@@ -6,6 +6,7 @@
 <title>Vivekanandhan Viswanathan</title>
 <meta name="description" content="Dr. Vivekanandhan Viswanathan: neuroscientist turned data scientist, applied AI for SMEs and industry at Hochschule Magdeburg-Stendal.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3dff'/%3E%3Cpath d='M3 8h3l3.4 12.4L12.8 8h3l-4.7 16H7.7z M16.2 8h3l3.4 12.4L26 8h3l-4.7 16h-3.4z' fill='%23fff'/%3E%3C/svg%3E">
+<script>try{const m=localStorage.getItem('theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -54,6 +55,17 @@ a{color:var(--link);text-underline-offset:3px}
 .nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
 .nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover,.nav a:focus-visible{border-color:var(--blue)}
+.nav{align-items:center}
+.mode{width:40px;height:40px;margin-left:4px;border:0;border-radius:10px;background:transparent;color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;position:relative}
+.mode:hover{background:var(--soft)}
+.mode:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mode svg{width:20px;height:20px}
+.mode .sun{display:none}
+:root[data-theme=dark] .mode .sun{display:block}:root[data-theme=dark] .mode .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .mode .sun{display:block}:root:not([data-theme]) .mode .moon{display:none}}
+.mode::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font-size:13px;padding:5px 9px;border-radius:6px;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .15s}
+.mode:hover::after,.mode:focus-visible::after{opacity:1}
+body{transition:background-color .3s,color .3s}
 .ticker{background:var(--deep);color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;height:34px;display:flex;align-items:center}
 .ticker>div{display:flex;width:max-content;animation:run 60s linear infinite}
 .ticker span{padding-right:0}
@@ -66,6 +78,10 @@ a{color:var(--link);text-underline-offset:3px}
     <a class="brand" href="#about"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--blue)"/><path d="M3 8h3l3.4 12.4L12.8 8h3l-4.7 16H7.7z" fill="#fff"/><path d="M16.2 8h3l3.4 12.4L26 8h3l-4.7 16h-3.4z" fill="var(--green)"/></svg>Vivek Viswanathan</a>
     <nav class="nav" aria-label="Sections">
       <a href="#research">Research</a><a href="#publications">Publications</a><a href="#path">Path</a><a href="#talks">Talks</a><a href="#contact">Contact</a>
+      <button class="mode" id="mode" type="button" aria-label="Switch to dark mode" data-tip="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
     </nav>
   </div>
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
@@ -197,7 +213,7 @@ a{color:var(--link);text-underline-offset:3px}
 </section>
 
 <style>
-.dark{background:#0d1222;color:#e9ecf5}
+.dark{background:light-dark(#0d1222,#141c38);color:#e9ecf5}
 .dark .lede{color:#a6adc2}
 .tl{list-style:none;margin:32px 0 0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:calc(8.5em + 21px);top:6px;bottom:6px;width:2px;background:#2d3550}
@@ -335,6 +351,15 @@ document.getElementById('edu').innerHTML=[
 ].map(x=>li(...x)).join('');
 
 document.querySelectorAll('a[href^="http"]').forEach(l=>{l.target='_blank';l.rel='noopener noreferrer'});
+
+/* light / dark toggle: follows the system until the visitor picks a mode */
+{
+const root=document.documentElement,btn=document.getElementById('mode'),mq=matchMedia('(prefers-color-scheme: dark)');
+const shown=()=>{const t=root.getAttribute('data-theme');return t==='dark'||t==='light'?t:(mq.matches?'dark':'light')};
+const label=()=>{const n=shown()==='dark'?'light':'dark',t=`Switch to ${n} mode`;btn.setAttribute('aria-label',t);btn.dataset.tip=t};
+btn.addEventListener('click',()=>{const n=shown()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label()});
+mq.addEventListener('change',label);label();
+}
 
 /* hero trace */
 const s=document.getElementById('tsvg');
