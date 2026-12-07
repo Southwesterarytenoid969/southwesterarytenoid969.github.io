@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivekanandhan Viswanathan</title>
+<meta name="description" content="Dr. Vivekanandhan Viswanathan: neuroscientist turned data scientist, applied AI for SMEs and industry at Hochschule Magdeburg-Stendal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3dff'/%3E%3Cpath d='M3 8h3l3.4 12.4L12.8 8h3l-4.7 16H7.7z M16.2 8h3l3.4 12.4L26 8h3l-4.7 16h-3.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal academic site: calm, precise, a little playful in the picture
+   IDEA   a recording from the lab bench: a light pulse makes a neuron fire, the spikes become industrial signals
+   PICTURE full-width trace: optic fibre, neuron, spike raster, then a stepped force-sensor signal, one travelling pulse
+   COLOUR white ground, ink, optogenetic laser blue as the dominant field, GCaMP green for activity
+   TYPE   Archivo 800 display + Source Sans 3 text
+   LAYOUT laptop: blue band with name across the top, the trace beneath, intro and links under it; phone: same order, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e17);--ink:light-dark(#0d1222,#e9ecf5);--mut:light-dark(#4a5168,#a6adc2);--blue:light-dark(#1f3dff,#2440f0);--deep:light-dark(#1630d6,#1a30c4);--green:#3ee08f;--line:light-dark(#dfe2ea,#262c3d);--soft:light-dark(#eef1ff,#131a30);--link:light-dark(#1f3dff,#8fa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+a{color:var(--link);text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);max-width:60ch;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const S='.brand,.nav a,.hero h1,.role,.ph,.card,.fig,.under p,.links a,h2,.lede,.tabs,.panel,.proj,.pubs li,.prep,.tl>li,.cols3>div,.addr,.foot p';window.__B=S;const st=document.createElement('style');st.textContent=S.split(',').map(x=>'html.bld '+x).join(',')+'{clip-path:inset(0 0 100% 0)}';document.head.appendChild(st);document.documentElement.classList.add('bld');setTimeout(()=>{if(!window.__swarm)document.documentElement.classList.remove('bld')},4000)})()</script>
+</head>
+<body>
+<style>
+.side{position:fixed;left:0;top:0;bottom:0;width:44px;display:none;align-items:center;justify-content:center;border-right:1px solid var(--line);background:var(--bg);z-index:30}
+.side p{margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;color:var(--mut);white-space:nowrap}
+.mono{position:fixed;right:clamp(16px,4vw,56px);bottom:28px;width:170px;z-index:-1;color:var(--ink);opacity:.07;pointer-events:none;display:none}
+@media(min-width:1000px){body{padding-left:44px}.side,.mono{display:flex}}
+.stk{position:absolute;z-index:2;font:600 13px/1 "Source Sans 3",sans-serif;padding:7px 11px;border-radius:999px;background:#fff;color:#0d1222;border:1.5px solid #0d1222;box-shadow:3px 3px 0 #3ee08f;white-space:nowrap;will-change:transform}
+.s1{top:-14px;right:22px;rotate:6deg}.s2{bottom:-14px;left:26px;rotate:-5deg}
+.ph{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+</style>
+<div class="side" aria-hidden="true"><p>Vivekanandhan Viswanathan · Magdeburg, Germany</p></div>
+<svg class="mono" viewBox="0 0 32 26" aria-hidden="true"><path d="M1 1h3.4l4 15.6L12.4 1h3.4L10.4 25H6.4z M16.2 1h3.4l4 15.6L27.6 1H31l-5.4 24h-4z" fill="currentColor"/></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 16px Archivo,sans-serif}
+.brand svg{width:30px;height:30px;flex:none}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--blue)}
+.ticker{background:var(--deep);color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;height:34px;display:flex;align-items:center}
+.ticker>div{display:flex;width:max-content;animation:run 60s linear infinite}
+.ticker span{padding-right:0}
+.ticker div *{flex:none}
+.ticker b{color:var(--green);font-weight:400;padding:0 .9em}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#about"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--blue)"/><path d="M3 8h3l3.4 12.4L12.8 8h3l-4.7 16H7.7z" fill="#fff"/><path d="M16.2 8h3l3.4 12.4L26 8h3l-4.7 16h-3.4z" fill="var(--green)"/></svg>Vivek Viswanathan</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#path">Path</a><a href="#talks">Talks</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+</header>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding-bottom:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;max-width:14ch}
+.role{font:500 clamp(18px,2vw,22px)/1.3 Archivo,sans-serif;margin:16px 0 0;max-width:44ch;color:#e3e8ff}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ph{position:relative;justify-self:end;width:min(100%,320px);margin:0 14px 14px 0}
+.ph::before{content:"";position:absolute;inset:14px -14px -14px 14px;background:var(--green);border-radius:20px}
+.ph img{position:relative;display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;border:2px solid #0d1222}
+.fig{position:relative;height:clamp(230px,30vw,340px);margin:clamp(24px,3vw,40px) 0}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 14px "Source Sans 3",sans-serif;fill:#fff;paint-order:stroke;stroke:var(--blue);stroke-width:4px}
+.under{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start}
+.under p{margin:0 0 14px;font-size:18px;max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.links a:hover,.links a:focus-visible{background:#fff;color:var(--blue)}
+.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:20px 22px}
+.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px;line-height:1.4}
+.card dt{color:#c9d2ff}
+.card dd{margin:0;font-weight:600}
+@media(max-width:860px){.head,.under{grid-template-columns:minmax(0,1fr)}.ph{justify-self:start;width:min(62%,260px)}}
+</style>
+<section class="hero band" id="about">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Vivekanandhan Viswanathan</h1>
+        <p class="role">Neuroscientist who studied how reward shapes learning. Now a data scientist building applied AI for small firms and industry.</p>
+      </div>
+      <div class="ph">
+        <span class="stk s1" data-par="-0.07">473 nm</span>
+        <span class="stk s2" data-par="0.05">magna cum laude</span>
+        <img src="portrait.jpg" alt="Portrait of Vivekanandhan Viswanathan" width="720" height="720">
+      </div>
+    </div>
+    <div class="fig" id="trace" role="img" aria-label="A light pulse travels down an optic fibre into a neuron, which fires a raster of spikes that turn into a stepped sensor signal."><svg id="tsvg"></svg></div>
+    <div class="under">
+      <div>
+        <p>I trained in bioengineering and integrative neuroscience. My doctorate at the Leibniz Institute for Neurobiology asked how dopamine activity in the ventral tegmental area drives reward and avoidance learning, using optogenetics, fibre photometry and calcium imaging in rodents.</p>
+        <p>Since 2024 I take the same habits of careful measurement into business and engineering at Hochschule Magdeburg-Stendal: sensor data from CNC machines, digital readiness of companies in Saxony-Anhalt, and evidence reviews on resilient, circular supply chains.</p>
+        <div class="links">
+          <a href="mailto:viveksugan@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/vivekanandhan-viswanathan">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=BGQ8G1AAAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://github.com/viveksugan">GitHub</a>
+        </div>
+      </div>
+      <div class="card">
+        <dl>
+          <dt>Now</dt><dd>Research Associate and Data Scientist, Hochschule Magdeburg-Stendal</dd>
+          <dt>Doctorate</dt><dd>Dr. rer. nat. in Neuroscience, magna cum laude, OVGU Magdeburg, 2026</dd>
+          <dt>Languages</dt><dd>English, German, Tamil, Hindi, Malayalam</dd>
+          <dt>Based in</dt><dd>Magdeburg, Germany</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bridge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.tabs button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.panel{background:var(--soft);border-radius:16px;padding:clamp(22px,3vw,36px);min-height:260px}
+.panel h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
+.panel p{margin:0 0 12px;max-width:62ch}
+.panel .q{font-weight:600;color:var(--link)}
+@media(max-width:760px){.bridge{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap bridge">
+    <div>
+      <h2>One question, three settings</h2>
+      <p class="lede">What signal tells a system it did something right, and what does it learn from it? I have asked that of neurons, of machines and of the people adopting AI.</p>
+      <div class="tabs" role="tablist" aria-label="Settings">
+        <button role="tab" id="t-lab" aria-selected="true" aria-controls="pane">The lab</button>
+        <button role="tab" id="t-shop" aria-selected="false" aria-controls="pane">The shop floor</button>
+        <button role="tab" id="t-people" aria-selected="false" aria-controls="pane">The people</button>
+      </div>
+    </div>
+    <div class="panel" id="pane" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.proj{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px}
+.proj .tag{font-size:15px;color:var(--mut)}
+.proj p{margin:0}
+.proj ul{margin:0;padding-left:1.1em}
+.proj li{margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:14px;background:var(--soft);border-radius:999px;padding:3px 10px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="research">
+  <div class="wrap">
+    <h2>Research and projects</h2>
+    <p class="lede">Four threads, from the bench to the factory. Most of the current work is funded applied research with regional companies.</p>
+    <div class="grid2" id="projects"></div>
+  </div>
+</section>
+
+<style>
+.pubs{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.pubs li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pubs .yr{font:700 18px Archivo,sans-serif}
+.pubs .ven{color:var(--mut);font-size:16px;margin-top:4px}
+.pubs a.doi{white-space:nowrap;font-weight:600;font-size:15px}
+.prep{margin-top:22px;color:var(--mut);max-width:70ch}
+@media(max-width:600px){.pubs li{grid-template-columns:minmax(0,1fr)}.pubs .yr{font-size:16px}}
+</style>
+<section class="band" id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <ol class="pubs" id="pubs"></ol>
+    <p class="prep">In preparation: two manuscripts from the doctoral research on reward and avoidance learning, a manuscript on humane entrepreneurship with Christian Kruse, Fabian Behrendt and colleagues, and a third study on digital transformation and organisational resilience in SMEs.</p>
+  </div>
+</section>
+
+<style>
+.dark{background:#0d1222;color:#e9ecf5}
+.dark .lede{color:#a6adc2}
+.tl{list-style:none;margin:32px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:calc(8.5em + 21px);top:6px;bottom:6px;width:2px;background:#2d3550}
+.tl>li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:48px;padding:0 0 30px;position:relative}
+.tl>li::after{content:"";position:absolute;left:calc(8.5em + 16px);top:8px;width:12px;height:12px;border-radius:50%;background:var(--green)}
+.tl .when{font:700 16px Archivo,sans-serif;color:#c9d2ff;white-space:nowrap;padding-top:2px}
+.tl .org{color:#a6adc2;margin:4px 0 8px}
+.tl ul{margin:0;padding-left:1.1em}
+.tl li li{margin:3px 0}
+@media(max-width:600px){.tl::before{left:5px}.tl>li{grid-template-columns:minmax(0,1fr);gap:4px;padding-left:28px}.tl>li::after{left:0}}
+</style>
+<section class="band dark" id="path">
+  <div class="wrap">
+    <h2>Path</h2>
+    <p class="lede">From bioengineering in India to neuroscience in Magdeburg, then into data science, AI and industry.</p>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<style>
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+.cols3 h3{padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.items{list-style:none;margin:0;padding:0}
+.items li{padding:12px 0;border-bottom:1px solid var(--line)}
+.items .m{display:block;color:var(--mut);font-size:15px}
+@media(max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="talks">
+  <div class="wrap">
+    <h2>Talks, teaching and community</h2>
+    <div class="cols3">
+      <div><h3>Talks and workshops</h3><ul class="items" id="talklist"></ul></div>
+      <div><h3>Toolbox</h3><ul class="items" id="tools"></ul></div>
+      <div><h3>Education</h3><ul class="items" id="edu"></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--blue);color:#fff}
+.foot h2{max-width:18ch}
+.foot p{max-width:60ch;color:#e3e8ff}
+.foot .links{margin-top:20px}
+.addr{margin-top:22px;font-size:16px}
+.addr span{display:block}
+.small{margin-top:36px;font-size:14px;color:#c9d2ff;border-top:1px solid rgba(255,255,255,.3);padding-top:16px}
+</style>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <h2>Working on learning, data or AI?</h2>
+    <p>I am glad to hear from companies, researchers and students about the neuroscience of learning, applied AI, sensor data or research data management.</p>
+    <div class="links">
+      <a href="mailto:viveksugan@gmail.com">Write to me</a>
+      <a href="https://www.linkedin.com/in/vivekanandhan-viswanathan">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=BGQ8G1AAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://github.com/viveksugan">GitHub</a>
+    </div>
+    <div class="addr">
+      <span>viveksugan@gmail.com</span>
+      <span>Magdeburg, Germany</span>
+    </div>
+    <p class="small">© 2026 Vivekanandhan Viswanathan</p>
+  </div>
+</footer>
+
+<script>
+{
+const kw=["Applied AI for SMEs","Retrieval-augmented generation","Explainable, human-in-the-loop AI","Industry 4.0","Sensor data and anomaly detection","Resilient supply chains","Circular economy","Research data management","Reward learning","Optogenetics","Dopamine"];
+const run=kw.map(k=>`<span>${k}</span>`).join('<b>·</b>');
+document.getElementById('tick').innerHTML=`<div style="display:flex">${run}<b>·</b></div><div style="display:flex">${run}<b>·</b></div>`;
+
+const panes={
+ 'The lab':['How does a reward teach the brain?','For my doctorate at the Leibniz Institute for Neurobiology I studied how dopamine activity in the ventral tegmental area drives reward and avoidance learning, and how it reshapes what the sensory cortex responds to. I switched these neurons on with light and recorded them with fibre photometry, two-photon and miniscope imaging.','The lesson I kept: a clean signal is rare, and most of the work is proving that what you measured is what you think it is.'],
+ 'The shop floor':['Which machine run went wrong, and why?','In PlatinA I work with force sensors on CNC machines. I built a calibration tool that finds load steps on its own, corrects offsets and reports hysteresis and linearity, and I am testing whether OPC UA sensor streams on an edge device can flag faulty runs.','It is the same problem as in the lab: separate signal from noise before you trust a model with it.'],
+ 'The people':['What does AI do to how we learn?','In SynerKI I surveyed how ready companies in Saxony-Anhalt are for digital tools and AI, and turned the results into advice for their decision-makers. The tools I build keep a person in the loop: answers come with the exact passage they were drawn from.','From the neuroscience side, I argue that effort is part of how the brain learns. Good AI tools should take away drudgery, not the thinking.']
+};
+const pane=document.getElementById('pane');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=b=>{tabs.forEach(t=>t.setAttribute('aria-selected',t===b));const p=panes[b.textContent];pane.innerHTML=`<p class="q">${p[0]}</p><h3>${b.textContent}</h3><p>${p[1]}</p><p>${p[2]}</p>`;};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n);}});});
+show(tabs[0]);
+
+const projects=[
+ {n:'SynerKI',t:'AI readiness and AI tools for SMEs in the Altmark',d:'Helping regional companies see where AI fits and how to get there.',b:['Retrieval-augmented assistant for contract work: vision models split text, tables and images; hybrid search and re-ranking; a second model checks when a person should step in','Readiness assessment built on the TOE and DESI frameworks','Optimisation model (MIQP) that plans digital transformation roadmaps','Survey of digital readiness among companies in Saxony-Anhalt, with recommendations for decision-makers'],c:['RAG','LLMs','Optimisation','SMEs']},
+ {n:'PlatinA',t:'Digitalising CNC machining',d:'Turning force-sensor data from machine tools into something engineers can trust.',b:['Browser-based calibration tool with automatic step detection, offset correction, hysteresis and linearity analysis, and CSV export in the German protocol format','Anomaly detection on OPC UA sensor streams','Edge computing on Revolution Pi, with attention to sampling rates'],c:['Sensors','OPC UA','Edge AI','Industry 4.0']},
+ {n:'INTERGRAD',t:'Resilient and circular agrifood supply chains',d:'Asking how resilience and sustainability metrics trade off, and where they reinforce each other.',b:['Systematic literature review; the main finding is a gap in how circularity is measured','Screening pipeline that runs several local language models over thousands of abstracts','Chapter in the GOL‧26 proceedings (Springer, 2026)'],c:['SLR','Local LLMs','Supply chains']},
+ {n:'Doctoral research',t:'Reward, avoidance and dopamine',d:'How dopaminergic activity in the ventral tegmental area drives reward and avoidance learning and sensory plasticity (two studies).',b:['Behavioural learning paradigms in rodents, with optogenetic control of VTA neurons','Fibre photometry, two-photon and miniscope calcium imaging','Statistical analysis of large behavioural and neural datasets with custom code','Leibniz Institute for Neurobiology and OVGU; defended June 2026, magna cum laude'],c:['Optogenetics','Calcium imaging','MATLAB','Python']}
+];
+document.getElementById('projects').innerHTML=projects.map(p=>`<article class="proj"><div><h3>${p.n}</h3><div class="tag">${p.t}</div></div><p>${p.d}</p><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${p.c.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+
+const pubs=[
+ {y:2026,t:'Business model resilience in SMEs: A case for digital transformation',v:'Journal of the International Council for Small Business, 7(5), 1366–1388',doi:'10.1080/26437015.2026.2655344'},
+ {y:2026,t:'Trade-offs and synergies: Integrating resilience and sustainability metrics in agrifood supply chains',v:'Proceedings of GOL‧26, Springer (with conference talk)',doi:'10.1007/978-3-032-29680-1_36'},
+ {y:2026,t:'How dopaminergic activity in the ventral tegmental area drives reward and avoidance learning and sensory plasticity',v:'Doctoral thesis, Otto von Guericke University Magdeburg, magna cum laude',doi:''},
+ {y:2025,t:'Standardized local IIoT solution for SMEs: development of a cost-effective manufacturing assistant platform',v:'IET Conference Proceedings 2025(28), 109–117',doi:'10.1049/icp.2025.3648'},
+ {y:2014,t:'Development of thioflavin-modified mesoporous silica framework for amyloid fishing',v:'Viswanathan V., Murali G. et al. Microporous and Mesoporous Materials',doi:'10.1016/j.micromeso.2014.05.045'}
+];
+document.getElementById('pubs').innerHTML=pubs.map(p=>`<li><span class="yr">${p.y}</span><div><h3>${p.t}</h3><div class="ven">${p.v}</div></div>${p.doi?`<a class="doi" href="https://doi.org/${p.doi}">DOI</a>`:'<span></span>'}</li>`).join('');
+
+const tl=[
+ {w:'2024 – now',r:'Research Associate and Data Scientist',o:'Hochschule Magdeburg-Stendal, Department of Business',b:['Python tools for sensor calibration with automatic step detection, and anomaly detection (ERDF project PlatinA)','Surveyed the digital readiness of companies in Saxony-Anhalt and turned the results into recommendations for decision-makers (SynerKI)','Three publications, a conference talk at GOL‧26 and reviewing for EMSS 2026; supervised a bachelor thesis on an AI decision-support agent']},
+ {w:'2022 – 2024',r:'Research Associate, Strategic Research Management',o:'Fraunhofer Institute for Factory Operation and Automation IFF, Magdeburg',b:['Led project work in the Horizon 2020 project DIH4AI and coordinated European partners, including TNO and fortiss','Ran a stakeholder study across three sites and reviewed open-call funding proposals','Designed workshops on robotic process automation and responsible AI use; founded the user community KI-Kollektiv','Built a KPI dashboard for the institute’s strategy process']},
+ {w:'2017 – 2022',r:'Doctoral Researcher, graduate school ABINEP',o:'Leibniz Institute for Neurobiology and Otto von Guericke University Magdeburg',b:['Organised international workshops and conferences','Taught optogenetics lab courses for master’s students and in-vivo imaging workshops for other institutes','PhD representative of the graduate school']},
+ {w:'2016',r:'Student Research Assistant',o:'German Center for Neurodegenerative Diseases (DZNE), Magdeburg',b:['Cloned viral vectors for neuroscience experiments']},
+ {w:'2014 – 2015',r:'Business Development Executive',o:'Freshworks, Chennai, India',b:['Advised European business customers on an IT service management app and wrote knowledge-base articles','Fed customer feedback systematically into product development']},
+ {w:'2012',r:'Summer Research Fellow, Indian Academy of Sciences',o:'All India Institute of Medical Sciences (AIIMS), New Delhi',b:['Preclinical study of antiepileptic drug combinations, with clinical follow-up data from patients']}
+];
+document.getElementById('tl').innerHTML=tl.map(e=>`<li><span class="when">${e.w}</span><div><h3>${e.r}</h3><div class="org">${e.o}</div><ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></li>`).join('');
+
+const li=(a,m)=>`<li>${a}<span class="m">${m}</span></li>`;
+document.getElementById('talklist').innerHTML=[
+ ['Research data management workshop','PromZ SGW Colloquium, Stendal, 2026'],
+ ['Resilience and sustainability in agrifood supply chains','Conference talk, GOL‧26'],
+ ['Why cognitive effort matters for learning with AI','Internal talk, Hochschule Magdeburg-Stendal'],
+ ['Optogenetics lab courses and in-vivo imaging workshops','Teaching, Leibniz Institute for Neurobiology'],
+ ['Science Slam winner','Magdeburg'],
+ ['Long Night of Science','Four years of exhibits, Magdeburg'],
+ ['Reviewer','EMSS 2026']
+].map(x=>li(...x)).join('');
+document.getElementById('tools').innerHTML=[
+ ['Python, MATLAB','Statistics, data visualisation, analysis of large behavioural and neural datasets'],
+ ['LLMs and RAG','Hybrid search, re-ranking, local models with Ollama, Streamlit apps'],
+ ['Industrial data','OPC UA, Revolution Pi, Asset Administration Shell'],
+ ['Lab methods','Optogenetics, fibre photometry, two-photon and miniscope imaging'],
+ ['Research methods','Experimental design, stakeholder studies, systematic reviews'],
+ ['Projects','KPI dashboards, agile project management, certified Scrum Master']
+].map(x=>li(...x)).join('');
+document.getElementById('edu').innerHTML=[
+ ['Dr. rer. nat. in Neuroscience, magna cum laude','Otto von Guericke University Magdeburg and Leibniz Institute for Neurobiology, 2017–2026'],
+ ['M.Sc. Integrative Neuroscience','Otto von Guericke University Magdeburg, 2015–2017'],
+ ['B.Tech. Bioengineering','SASTRA University, Tamil Nadu, India, 2009–2013'],
+ ['Languages','English (C2), German (B1, certified), Tamil (native), Hindi and Malayalam (fluent)']
+].map(x=>li(...x)).join('');
+
+/* hero trace */
+const s=document.getElementById('tsvg');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<560;
+ const top=narrow?30:34,bot=H-12;
+ const nx=narrow?W*0.12:W*0.09,ny=top+(bot-top)*0.58,r=Math.min(H*0.12,34);
+ const x1=narrow?W*0.3:W*0.24,x2=narrow?W*0.62:W*0.62,x3=W-4;
+ const rows=narrow?7:10;
+ const ys=Array.from({length:rows},(_,i)=>top+12+i*((bot-top-24)/(rows-1)));
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ let o='<defs><radialGradient id="glow"><stop offset="0" stop-color="#9fe8ff" stop-opacity=".9"/><stop offset="1" stop-color="#9fe8ff" stop-opacity="0"/></radialGradient><linearGradient id="cone" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#bfefff" stop-opacity=".05"/><stop offset="1" stop-color="#bfefff" stop-opacity=".45"/></linearGradient></defs>';
+ // light cone and fibre
+ o+=`<path d="M${nx-3} ${top} L${nx+3} ${top} L${nx+r*0.9} ${ny-r*0.6} L${nx-r*0.9} ${ny-r*0.6}Z" fill="url(#cone)"/>`;
+ o+=`<line x1="${nx}" y1="0" x2="${nx}" y2="${ny-r*1.05}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+ // dendrites
+ for(let i=0;i<5;i++){const a=Math.PI*(0.65+i*0.17),l=r*(1.6+rnd()*0.9);const ex=nx+Math.cos(a)*l,ey=ny+Math.sin(a)*l*0.9;o+=`<path d="M${nx} ${ny} Q${nx+Math.cos(a)*l*0.5+6} ${ny+Math.sin(a)*l*0.5} ${ex} ${ey}" stroke="#dfe6ff" stroke-width="3" fill="none" stroke-linecap="round"/>`;}
+ // soma
+ o+=`<circle cx="${nx}" cy="${ny}" r="${r*1.5}" fill="url(#glow)"/><circle cx="${nx}" cy="${ny}" r="${r}" fill="#fff"/><circle cx="${nx-r*0.3}" cy="${ny-r*0.3}" r="${r*0.32}" fill="#dfe6ff"/>`;
+ // axon fanning into rows
+ ys.forEach(y=>{o+=`<path d="M${nx+r} ${ny} C${nx+r+(x1-nx)*0.5} ${ny} ${x1-(x1-nx)*0.35} ${y} ${x1} ${y}" stroke="#c6d0ff" stroke-width="1.4" fill="none" opacity=".75"/>`;});
+ // raster
+ const stimA=x1+(x2-x1)*0.35,stimB=x1+(x2-x1)*0.62;
+ o+=`<rect x="${stimA}" y="${top}" width="${stimB-stimA}" height="${bot-top}" fill="#9fe8ff" opacity=".13"/>`;
+ ys.forEach(y=>{let x=x1+6;while(x<x2-6){const inStim=x>stimA&&x<stimB;x+=(inStim?5:13)+rnd()*(inStim?8:26);if(x<x2-6)o+=`<line x1="${x.toFixed(1)}" y1="${y-6}" x2="${x.toFixed(1)}" y2="${y+6}" stroke="${inStim?'#3ee08f':'#fff'}" stroke-width="${inStim?2.2:1.6}" stroke-linecap="round"/>`;}});
+ // converge to signal
+ const sy0=bot-10,steps=narrow?4:6,seg=(x3-x2-30)/steps;
+ ys.forEach(y=>{o+=`<path d="M${x2} ${y} C${x2+16} ${y} ${x2+14} ${ny} ${x2+30} ${ny}" stroke="#c6d0ff" stroke-width="1.2" fill="none" opacity=".6"/>`;});
+ let pts=[];const lv=i=>sy0-(i/(steps))*(sy0-top-18);
+ for(let i=0;i<steps;i++){const L=lv(i+0.5);for(let k=0;k<=10;k++){const x=x2+30+i*seg+k*seg/10;pts.push([x,L+(rnd()-0.5)*4]);}}
+ pts[0][1]=ny;
+ const pd='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+ o+=`<path d="${pd}" stroke="#3ee08f" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+ // labels
+ o+=`<text x="${nx+10}" y="${top-10}">${narrow?'Light':'Light, 473 nm'}</text>`;
+ o+=`<text x="${x1+6}" y="${top-10}">Spikes</text>`;
+ o+=`<text x="${x2+34}" y="${top-10}">${narrow?'Signals':'Signals and data'}</text>`;
+ // travelling pulse along fibre, axon, top raster row and the signal
+ const my=ys[Math.floor(rows/2)];
+ const route=`M${nx} 0 L${nx} ${ny} C${nx+r+(x1-nx)*0.5} ${ny} ${x1-(x1-nx)*0.35} ${my} ${x1} ${my} L${x2} ${my} C${x2+16} ${my} ${x2+14} ${ny} ${x2+30} ${ny} ${pd.replace('M',' L')}`;
+ if(!calm)o+=`<circle r="6" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" path="${route}"/></circle><circle r="13" fill="#9fe8ff" opacity=".35"><animateMotion dur="7s" repeatCount="indefinite" path="${route}"/></circle>`;
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+<script>
+{
+/* page-building cursors: blocks are drawn in as they scroll into view */
+const root=document.documentElement;
+const stk=[...document.querySelectorAll('[data-par]')];
+const par=()=>{const y=Math.min(scrollY,600);stk.forEach(e=>e.style.transform=`translateY(${y*+e.dataset.par}px)`)};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('scroll',par,{passive:true});
+if(!window.__B){root.classList.remove('bld');}
+else{
+window.__swarm=true;
+const SPEED=1.5,TYPE=1.8;
+const els=[...document.querySelectorAll(window.__B)].filter(e=>e.getClientRects().length);
+const B=els.map(el=>({el,seen:false,taken:false,built:false}));
+const map=new Map(B.map(b=>[b.el,b]));
+B.forEach(b=>{for(let p=b.el.parentElement;p&&!b.parent;p=p.parentElement)b.parent=map.get(p);
+ const k=[...b.el.childNodes],t=b.el.textContent;
+ b.text=k.length&&k.every(n=>n.nodeType===3)&&t.trim().length&&t.length<=240?t:null;
+ b.el.style.clipPath='inset(0 0 100% 0)';b.el.inert=true;});
+root.classList.remove('bld');
+const tw=new Set();let last=0,done=false,raf=0;
+const tween=(d,fn=()=>{})=>new Promise(res=>{if(done){fn(1);res();return}tw.add({t:0,d:Math.max(1,d*1000),fn,res})});
+const ease=e=>e<.5?2*e*e:1-(-2*e+2)**2/2,out=e=>1-(1-e)**2,inq=e=>e*e,lerp=(a,b,t)=>a+(b-a)*t;
+const layer=document.createElement('div');layer.setAttribute('aria-hidden','true');
+Object.assign(layer.style,{position:'fixed',inset:'0',pointerEvents:'none',zIndex:'9999',overflow:'hidden'});
+document.body.appendChild(layer);
+const AG=[{n:'Spike',c:'#3ee08f',t:'#0d1222'},{n:'Signal',c:'#ff6b3d',t:'#fff'},{n:'Sensor',c:'#ffd23f',t:'#0d1222'},{n:'Agent',c:'#b18cff',t:'#0d1222'}];
+const pt=p=>{if(!p.b)return p;const r=p.b.el.getBoundingClientRect();return{x:r.left+p.fx*r.width,y:r.top+p.fy*r.height}};
+const agents=AG.map((g,i)=>{const node=document.createElement('div');
+ node.style.cssText='position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform';
+ node.innerHTML=`<svg width="16" height="20" viewBox="0 0 16 20" style="display:block;filter:drop-shadow(0 1px 1px rgb(0 0 0 / .3))"><path d="M1.5 1.5v15l4-4 3 6.2 2.6-1.2-3-6.1h5.6z" fill="${g.c}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span style="position:absolute;left:14px;top:18px;white-space:nowrap;border-radius:999px;padding:2px 8px;font:600 12px/16px 'Source Sans 3',system-ui,sans-serif;background:${g.c};color:${g.t}">${g.n}</span>`;
+ layer.appendChild(node);
+ const ang=(i/AG.length)*Math.PI*2+.5;
+ const off=()=>{const R=.62*Math.hypot(innerWidth,innerHeight);return{x:innerWidth/2+Math.cos(ang)*R,y:innerHeight/2+Math.sin(ang)*R}};
+ const s=off();return{g,node,label:node.lastChild,off,from:s,to:s,p:1,e:ease,sc:1,id:0,away:true}});
+const cur=a=>{const f=pt(a.from),t=pt(a.to),k=a.e(a.p);return{x:lerp(f.x,t.x,k),y:lerp(f.y,t.y,k)}};
+const move=(a,to,d,e=ease,f)=>{a.from=cur(a);a.to=to;a.e=e;a.p=0;const id=++a.id;return tween(d,k=>{if(a.id===id)a.p=k;if(f)f(k)})};
+const boxes=new Set();
+const frame=()=>{for(const a of agents){const q=cur(a);a.node.style.transform=`translate3d(${q.x}px,${q.y}px,0) scale(${a.sc})`;
+  const fl=q.x>innerWidth-a.label.offsetWidth-28;a.label.style.transform=fl?'translateX(calc(-100% - 16px))':''}
+ for(const x of boxes){const r=x.b.el.getBoundingClientRect();Object.assign(x.node.style,{transform:`translate3d(${r.left}px,${r.top}px,0)`,width:x.e*r.width+'px',height:x.e*r.height+'px'})}};
+const loop=now=>{const dt=last?Math.min(now-last,100)*SPEED:0;last=now;
+ for(const t of[...tw]){t.t=Math.min(1,t.t+dt/t.d);t.fn(t.t);if(t.t>=1){tw.delete(t);t.res()}}
+ frame();raf=requestAnimationFrame(loop)};
+let waiters=[];const notify=()=>{const w=waiters;waiters=[];w.forEach(f=>f())};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){map.get(e.target).seen=true;io.unobserve(e.target)}});notify()},{rootMargin:'0px 0px -10% 0px'});
+B.forEach(b=>io.observe(b.el));
+const next=async a=>{for(;;){
+ const b=B.find(b=>!b.taken&&b.seen&&(!b.parent||b.parent.built));
+ if(b){b.taken=true;return b}
+ if(B.every(b=>b.taken))return null;
+ const idle=setTimeout(()=>{a.away=true;move(a,a.off(),.9,inq)},900);
+ await new Promise(r=>waiters.push(r));clearTimeout(idle)}};
+const reveal=async b=>{const el=b.el;
+ if(!b.text){await tween(.45,k=>{const o=out(k);el.style.clipPath=`inset(-40px -40px calc(${(1-o)*100}% - ${40*o}px) -40px)`})}
+ else{const txt=b.text,typed=document.createTextNode(''),rest=document.createElement('span'),w=document.createElement('span');
+  rest.style.color='transparent';w.append(typed,rest);el.replaceChildren(w);el.style.clipPath='';
+  await tween(Math.min(1.6,.15+.03*txt.length)/TYPE,k=>{const n=Math.round(k*txt.length);typed.data=txt.slice(0,n);rest.textContent=txt.slice(n)});
+  el.textContent=txt}
+ el.style.clipPath='';el.inert=false};
+const build=async(a,b)=>{await move(a,{b,fx:0,fy:0},a.away?.8:.55);a.away=false;a.sc=.85;
+ const node=document.createElement('div'),lab=document.createElement('span');
+ node.style.cssText=`position:absolute;left:0;top:0;border:1.5px solid ${a.g.c};background:rgb(128 128 128 / .1);box-sizing:border-box;border-radius:${getComputedStyle(b.el).borderRadius}`;
+ lab.style.cssText=`position:absolute;left:50%;top:100%;margin-top:4px;transform:translateX(-50%);white-space:nowrap;border-radius:3px;padding:1px 5px;font:500 11px/15px system-ui,sans-serif;font-variant-numeric:tabular-nums;background:${a.g.c};color:${a.g.t}`;
+ node.appendChild(lab);layer.appendChild(node);
+ const x={b,e:0,node};boxes.add(x);
+ const W=b.el.offsetWidth,H=b.el.offsetHeight,r=b.el.getBoundingClientRect();
+ if(r.bottom>innerHeight-24){lab.style.top='auto';lab.style.bottom='4px'}
+ const area=Math.min(1,r.width*r.height/(innerWidth*innerHeight));
+ await move(a,{b,fx:1,fy:1},.4+.6*area,ease,k=>{x.e=ease(k);lab.textContent=`${Math.round(x.e*W)} × ${Math.round(x.e*H)}`});
+ a.sc=1;await reveal(b);b.built=true;notify();
+ tween(.25,k=>node.style.opacity=String(1-k)).then(()=>{boxes.delete(x);node.remove()})};
+const finish=()=>{if(done)return;done=true;B.forEach(b=>b.seen=true);for(const t of[...tw]){tw.delete(t);t.fn(1);t.res()}notify()};
+addEventListener('pointerdown',finish,{capture:true,once:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')finish()});
+raf=requestAnimationFrame(loop);
+Promise.all(agents.map(async(a,i)=>{await tween(.2*i);for(let b=await next(a);b;b=await next(a))await build(a,b);await move(a,a.off(),.9,inq)}))
+ .then(()=>{done=true;cancelAnimationFrame(raf);io.disconnect();layer.remove()});
+}
+}
+</script>
+</body>
+</html>
