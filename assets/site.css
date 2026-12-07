@@ -17,6 +17,9 @@
 @supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#0d1222;--mut:#4a5168;--blue:#1f3dff;--deep:#1630d6;--line:#dfe2ea;--soft:#eef1ff;--card:#ffffff;--link:#1f3dff;--night:#0d1222}.mode{display:none!important}}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+/* The visitor's own choice (data-mode) wins over a theme set by a host page (data-theme). */
+:root[data-mode=light]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;transition:background-color .3s,color .3s}
@@ -52,9 +55,9 @@ img{max-width:100%}
 .ib svg{width:20px;height:20px}
 .menu{display:none}
 .mode .sun{display:none}
-:root[data-theme=dark] .mode .sun{display:block}
-:root[data-theme=dark] .mode .moon{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .mode .sun{display:block}:root:not([data-theme]) .mode .moon{display:none}}
+:root[data-mode=dark] .mode .sun,:root[data-theme=dark]:not([data-mode]) .mode .sun{display:block}
+:root[data-mode=dark] .mode .moon,:root[data-theme=dark]:not([data-mode]) .mode .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme]):not([data-mode]) .mode .sun{display:block}:root:not([data-theme]):not([data-mode]) .mode .moon{display:none}}
 .ib[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font-size:13px;padding:5px 9px;border-radius:6px;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .15s}
 .ib[data-tip]:hover::after,.ib[data-tip]:focus-visible::after{opacity:1}
 @media(max-width:860px){

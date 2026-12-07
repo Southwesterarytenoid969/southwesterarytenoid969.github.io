@@ -7,14 +7,13 @@
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
   };
 
-  /* Light / dark toggle: follows the system until the visitor picks a mode. */
+  /* Light / dark toggle: follows the system (or a host page's theme) until the visitor picks a mode.
+     The choice lives in data-mode, so a host that sets data-theme cannot undo it. */
   {
     const btn = document.getElementById('mode');
     const mq = matchMedia('(prefers-color-scheme: dark)');
-    const shown = () => {
-      const t = root.getAttribute('data-theme');
-      return t === 'dark' || t === 'light' ? t : (mq.matches ? 'dark' : 'light');
-    };
+    const pick = a => { const v = root.getAttribute(a); return v === 'dark' || v === 'light' ? v : null; };
+    const shown = () => pick('data-mode') || pick('data-theme') || (mq.matches ? 'dark' : 'light');
     const label = () => {
       const t = `Switch to ${shown() === 'dark' ? 'light' : 'dark'} mode`;
       btn.setAttribute('aria-label', t);
@@ -22,11 +21,12 @@
     };
     btn.addEventListener('click', () => {
       const n = shown() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', n);
+      root.setAttribute('data-mode', n);
       store.set('theme', n);
       label();
     });
     mq.addEventListener('change', label);
+    new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-mode'] });
     label();
   }
 
