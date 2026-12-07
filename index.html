@@ -334,6 +334,8 @@ document.getElementById('edu').innerHTML=[
  ['Languages','English (C2), German (B1, certified), Tamil (native), Hindi and Malayalam (fluent)']
 ].map(x=>li(...x)).join('');
 
+document.querySelectorAll('a[href^="http"]').forEach(l=>{l.target='_blank';l.rel='noopener noreferrer'});
+
 /* hero trace */
 const s=document.getElementById('tsvg');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
