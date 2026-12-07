@@ -14,9 +14,12 @@ Plain HTML, CSS and JavaScript, no build step. All content is in `index.html`; s
 | `portrait.jpg`, `og-image.png` | Portrait and social sharing image |
 | `Vivekanandhan_Viswanathan_CV.pdf` | Public CV (no phone number) |
 
-## Branches
+## Versions (branches)
 
-- `main`: the live site
-- `dark-mode`: first site plus a light/dark toggle
+- `main`: the live site (currently the astra version)
 - `astra`: restructured site following the "astra" review brief
-- `backup-before-dark-mode`: the first site, kept as a rollback point
+- `OG`: the original site as first published, kept for rolling back
+- `dark-mode`: the original site plus a light/dark toggle
+- `backup-before-dark-mode`: same content as `OG`
+
+To roll back, point `main` at another branch, for example: `git push --force origin OG:main`
